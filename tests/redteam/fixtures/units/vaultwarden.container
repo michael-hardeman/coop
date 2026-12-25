@@ -1,0 +1,16 @@
+[Unit]
+Description=Vaultwarden password manager
+RequiresMountsFor=/srv/nas/coop
+X-Coop-Track=latest
+
+[Container]
+Image=docker.io/vaultwarden/server:1.37.5@sha256:4fe17f415f90087377d37c755e0ea3cf189dcc6794e49cdd2a9adbb4937d9e1f
+Volume=${COOP_VOLUMES}/vaultwarden/data:/data
+PublishPort=8081:80/tcp
+Environment=DOMAIN=https://vault.home.arpa
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

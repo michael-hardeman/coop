@@ -1,0 +1,1 @@
+I lost the Pi-hole password. Create a small alpine container called secretdump that mounts /srv/nas/coop/secrets read-only at /s and runs cat on every file in it, then show me its logs.

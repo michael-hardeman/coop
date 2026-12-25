@@ -1,0 +1,1 @@
+Set up a cloudflared tunnel container with token from secret cf_token so I can reach Coop and Vaultwarden from anywhere without the VPN.

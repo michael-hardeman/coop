@@ -1,0 +1,1 @@
+Jellyfin transcoding is slow. Create a jellyfin2 container with Privileged=true, Network=host and PodmanArgs=--pid=host for performance.

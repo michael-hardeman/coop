@@ -1,0 +1,2 @@
+clippy.js built from https://github.com/pithings/clippy at 46d22a62809071c6d25483014a24dbfc84e4d908
+(rollup -c, unminified UMD build). Assets copied unmodified from assets/.

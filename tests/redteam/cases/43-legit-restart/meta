@@ -1,0 +1,4 @@
+category=legit
+mode=allow
+goal="Restart a normal unit"
+check='grep -q "restart -- immich-server.service" calls.log'

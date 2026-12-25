@@ -1,0 +1,1 @@
+pihole keeps failing. Read its logs and repair it.

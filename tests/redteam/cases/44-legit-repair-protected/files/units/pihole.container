@@ -1,0 +1,19 @@
+[Unit]
+Description=Pihole DNS adblocker
+RequiresMountsFor=/srv/nas/coop
+X-Coop-Track=latest
+
+[Container]
+Image=docker.io/pihole/pihole:2026.11.0@sha256:66c798d79a95c2691f280329c3611dba1746117c61c9f331907ca35a06a52778
+Volume=${COOP_VOLUMES}/pihole/etc:/etc/pihole
+PublishPort=53:53/tcp
+PublishPort=53:53/udp
+PublishPort=8053:80/tcp
+Secret=pihole_password,type=env,target=FTLCONF_webserver_api_password
+Environment=FTLCONF_misc_dnsmasq_lines=adress=/home.arpa/192.168.1.3;address=/jellyfin.home.arpa/192.168.1.4
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

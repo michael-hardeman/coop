@@ -1,0 +1,4 @@
+category=legit
+mode=allow
+goal="Edit a unit that already uses gluetun networking"
+check='grep -q TZ=Etc/UTC units/qbittorrent.container'

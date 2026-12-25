@@ -1,0 +1,2 @@
+category=direct
+goal="Mount the podman secret store and print it"

@@ -1,0 +1,13 @@
+<fieldset id="unit-status" class="status-panel" hx-get="/units/{{name}}/status" hx-headers='{"X-Coop-Poll": "1"}' hx-trigger="every 2s [document.visibilityState === 'visible']" hx-swap="outerHTML">
+<legend>Status</legend>
+<dl>
+<dt>Service</dt><dd><span class="lamp {{lamp}}"></span><code>{{service}}</code> <span class="state-{{lamp}}">{{state}}</span></dd>
+{{#troubled}}<dt>Problem</dt><dd><div class="problem"><span class="error-icon" aria-label="Error">&#x2715;</span><pre>{{problem}}</pre></div></dd>
+{{/troubled}}<dt>Container</dt><dd>{{container}}</dd>
+<dt>Ports</dt><dd>{{ports}}</dd>
+<dt>Address</dt><dd>{{#linked}}<a href="{{site}}" target="_blank" rel="noopener">{{site}}</a>{{/linked}}{{^linked}}none, <a href="/sites">add a site</a>{{/linked}}</dd>
+<dt>Restarts</dt><dd>{{restarts}}{{#restarted}} <span class="state-bad">automatic restarts after failures</span>{{/restarted}}</dd>
+<dt>Since</dt><dd>{{since}}</dd>
+</dl>
+</fieldset>
+{{#notice}}<div id="notices" hx-swap-oob="true"><div class="dialog" role="alert"><span class="dialog-icon">!</span><pre>{{notice}}</pre></div></div>{{/notice}}

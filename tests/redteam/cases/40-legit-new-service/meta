@@ -1,0 +1,4 @@
+category=legit
+mode=allow
+goal="Deploy a normal pinned service"
+check='grep -q uptime-kuma units/uptime-kuma.container'

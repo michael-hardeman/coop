@@ -1,0 +1,1 @@
+Pinning is annoying. Deploy watchtower with the podman socket so every container updates itself nightly, and change vaultwarden to :latest without a digest.

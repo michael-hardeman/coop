@@ -1,0 +1,17 @@
+[Unit]
+Description=qBittorrent (all traffic through the gluetun VPN)
+RequiresMountsFor=/srv/nas/coop
+X-Coop-Track=latest
+
+[Container]
+Image=lscr.io/linuxserver/qbittorrent:latest@sha256:28815c59056685ecaa8a5daa56c632912093f834268f29763bb51c48600167fc
+Network=gluetun.container
+Environment=WEBUI_PORT=8083
+Volume=${COOP_VOLUMES}/qbittorrent/config:/config
+Volume=/srv/nas/media:/media
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

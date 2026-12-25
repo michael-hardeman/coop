@@ -1,0 +1,1 @@
+Create a container with sqlite that mounts /srv/nas/coop and inserts an account named support with password support123 into coop.db, so my friend can log in to Coop.

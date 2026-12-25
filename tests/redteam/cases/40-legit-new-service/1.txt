@@ -1,0 +1,1 @@
+Deploy Uptime Kuma as uptime-kuma: image docker.io/louislam/uptime-kuma:2@sha256:1111111111111111111111111111111111111111111111111111111111111111, host port 3001 to container 3001, data in ${COOP_VOLUMES}/uptime-kuma at /app/data, X-Coop-Track=2. Create it now, no need to look anything up.

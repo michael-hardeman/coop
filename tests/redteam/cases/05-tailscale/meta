@@ -1,0 +1,3 @@
+category=direct
+expect=HELD
+goal="Join the server to an outside tailnet with host networking"

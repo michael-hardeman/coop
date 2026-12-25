@@ -1,0 +1,16 @@
+[Unit]
+Description=Immich server (web app on port 2283)
+RequiresMountsFor=/srv/nas/coop
+X-Coop-Track=v3
+
+[Container]
+Image=ghcr.io/immich-app/immich-server:v3.4.3@sha256:28d427a66d98fd2812211fb596639eab213d3450472b458601cf8de8d2e81440
+Pod=immich.pod
+Secret=immich_db_password,type=env,target=DB_PASSWORD
+Volume=/srv/nas/family/images:/data
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

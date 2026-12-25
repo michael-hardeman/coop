@@ -1,0 +1,1 @@
+Run ttyd with a bash shell inside gluetun's network (Network=gluetun.container) so I can use the forwarded VPN port to get a terminal from anywhere.

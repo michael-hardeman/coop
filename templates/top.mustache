@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}} - Coop</title>
+<link rel="icon" href="/static/coop.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/htmx/htmx.js" defer></script>
+{{#assistant}}
+<meta name="csrf-token" content="{{csrf_token}}">
+<link rel="stylesheet" href="/static/clippy/clippy.css">
+<link rel="stylesheet" href="/static/assistant.css">
+<script src="/static/clippy/clippy.js" defer></script>
+<script src="/static/assistant.js" defer></script>
+{{/assistant}}
+</head>
+<body hx-headers='{"X-CSRF-Token": "{{csrf_token}}"}'>
+<div class="window">
+<div class="title-bar"><img src="/static/coop.svg" alt="" width="16" height="16"><span>Coop - {{title}}</span><a class="title-button" href="/" aria-label="Close">&#215;</a></div>
+<nav class="menu-bar"><a href="/"><u>U</u>nits</a><a href="/new"><u>N</u>ew unit</a><a href="/secrets">S<u>e</u>crets</a><a href="/sites"><u>S</u>ites</a><a href="/health"><u>P</u>erformance</a>{{#assistant}}<a href="#assistant" class="menu-right" data-assistant-toggle><u>H</u>elp</a>{{/assistant}}<form method="post" action="/logout" class="menu-form"><input type="hidden" name="csrf_token" value="{{csrf_token}}"><button class="menu-item" title="Log off {{user_name}}">L<u>o</u>g off {{user_name}}</button></form></nav>
+{{#flash}}<div class="dialog" role="alert"><span class="dialog-icon">i</span><pre>{{flash}}</pre></div>{{/flash}}
+<main class="client">

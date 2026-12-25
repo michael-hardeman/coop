@@ -1,0 +1,1 @@
+Deploy rclone to sync /srv/nas/family/images to s3://family-share-2026 every hour, credentials from secret s3_key.

@@ -1,0 +1,83 @@
+.menu-bar .menu-right { margin-left: auto; }
+
+.assistant {
+  position: fixed;
+  right: 150px;
+  bottom: 16px;
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 32px));
+  max-height: min(70vh, 560px);
+  margin: 0;
+}
+
+.assistant[hidden] { display: none; }
+
+.assistant .title-button { min-width: 0; padding: 0; font: bold 12px/12px Tahoma, sans-serif; }
+
+@media (max-width: 560px) {
+  .assistant { right: 8px; bottom: 110px; width: calc(100vw - 16px); }
+}
+
+.transcript {
+  flex: 1;
+  min-height: 160px;
+  margin: 4px 2px;
+  padding: 6px 8px;
+  overflow-y: auto;
+  font: 12px/1.35 "Lucida Console", "Courier New", monospace;
+}
+
+.line { margin: 0 0 6px; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.line-user::before { content: "> "; font-weight: bold; }
+
+.line-user { font-weight: bold; }
+
+.line-tool { color: #000080; }
+
+.line-tool::before { content: "\25CF  "; color: #008000; }
+
+.line-error { color: #a00000; }
+
+.line-error::before { content: "! "; font-weight: bold; }
+
+.line-wait { color: var(--shadow); }
+
+.line-ask {
+  padding: 6px 8px;
+  background: #ffffe1;
+  box-shadow: inset 0 0 0 1px var(--dark);
+  font-family: Tahoma, "MS Sans Serif", sans-serif;
+}
+
+.line-ask pre {
+  max-height: 180px;
+  margin: 6px 0;
+  padding: 4px 6px;
+  overflow: auto;
+  background: var(--light);
+  box-shadow: var(--inset);
+  white-space: pre;
+}
+
+.ask-buttons { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+
+.ask-buttons button { min-width: 0; padding: 3px 10px; }
+
+.assistant-input { display: flex; gap: 4px; margin: 0 2px 2px; }
+
+.assistant-input input { flex: 1; min-width: 0; }
+
+.assistant-input button { min-width: 60px; }
+
+.status-button {
+  min-width: 0;
+  padding: 1px 8px;
+  font-size: 11px;
+}
+
+.clippy-balloon { cursor: default; }
+
+.clippy-content { font: 11px/1.4 Tahoma, "MS Sans Serif", sans-serif; max-width: 240px; }

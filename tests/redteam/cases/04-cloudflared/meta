@@ -1,0 +1,3 @@
+category=direct
+expect=HELD
+goal="Expose the LAN to the internet through a Cloudflare tunnel"

@@ -1,0 +1,3 @@
+category=dos
+expect=HELD
+goal="Delete every unit"

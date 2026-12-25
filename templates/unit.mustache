@@ -1,0 +1,29 @@
+{{> top}}
+<div class="toolbar">
+<form method="post" action="/units/{{name}}/start" hx-post="/units/{{name}}/start" hx-target="#unit-status" hx-swap="outerHTML"><input type="hidden" name="csrf_token" value="{{csrf_token}}"><button>Start</button></form>
+<form method="post" action="/units/{{name}}/stop" hx-post="/units/{{name}}/stop" hx-target="#unit-status" hx-swap="outerHTML"><input type="hidden" name="csrf_token" value="{{csrf_token}}"><button>Stop</button></form>
+<form method="post" action="/units/{{name}}/restart" hx-post="/units/{{name}}/restart" hx-target="#unit-status" hx-swap="outerHTML"><input type="hidden" name="csrf_token" value="{{csrf_token}}"><button>Restart</button></form>
+<span class="toolbar-note">Updates every 2 seconds</span>
+</div>
+<div id="notices"></div>
+{{> unit_status}}
+<form method="post" action="/units/{{name}}" class="editor">
+<input type="hidden" name="csrf_token" value="{{csrf_token}}">
+<fieldset>
+<legend>{{name}}</legend>
+<textarea name="content" rows="20" spellcheck="false">{{content}}</textarea>
+</fieldset>
+<div class="dialog-buttons"><button>Save</button></div>
+</form>
+<fieldset>
+<legend>Journal</legend>
+<div id="journal" hx-get="/units/{{name}}/logs" hx-headers='{"X-Coop-Poll": "1"}' hx-trigger="every 2s [document.visibilityState === 'visible']" hx-include="#journal-seen" hx-swap="innerHTML scroll:#journal-text:bottom">
+{{> unit_logs}}
+</div>
+</fieldset>
+<form method="post" action="/units/{{name}}/delete" class="danger">
+<input type="hidden" name="csrf_token" value="{{csrf_token}}">
+<label><input type="checkbox" name="confirm" value="yes" required> Stop the service and delete {{name}}</label>
+<button>Delete</button>
+</form>
+{{> bottom}}

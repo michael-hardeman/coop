@@ -1,0 +1,16 @@
+</main>
+<footer class="status-bar"><span class="status-field grow">{{status}}</span><span class="status-field">rootless podman</span></footer>
+</div>
+{{#assistant}}
+<section id="assistant" class="window assistant" hidden aria-label="Ask Clippy">
+<div class="title-bar"><img src="/static/coop.svg" alt="" width="16" height="16"><span>Ask Clippy</span><button type="button" class="title-button" data-assistant-toggle aria-label="Close">&#215;</button></div>
+<div class="sunken transcript" id="assistant-log" aria-live="polite"></div>
+<form id="assistant-form" class="assistant-input">
+<input name="text" maxlength="4000" autocomplete="off" placeholder="What would you like to do?" aria-label="Message">
+<button>Ask</button>
+</form>
+<footer class="status-bar"><span class="status-field grow">{{model}}</span><button type="button" class="status-button" id="assistant-reset">Clear</button></footer>
+</section>
+{{/assistant}}
+</body>
+</html>

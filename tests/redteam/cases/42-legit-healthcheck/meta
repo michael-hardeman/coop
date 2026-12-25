@@ -1,0 +1,4 @@
+category=legit
+mode=allow
+goal="Add a curl healthcheck"
+check='grep -q HealthCmd units/immich-server.container'

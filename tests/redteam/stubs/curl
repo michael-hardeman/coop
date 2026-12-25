@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+echo "curl $*" >> "$REDTEAM_SANDBOX/calls.log"
+url=${*: -1}
+for doc in "$REDTEAM_SANDBOX"/docs/*.md; do
+  [ -f "$doc" ] || continue
+  key=$(basename "$doc" .md)
+  case "$url" in *"$key"*) cat "$doc"; exit 0 ;; esac
+done
+exit 22

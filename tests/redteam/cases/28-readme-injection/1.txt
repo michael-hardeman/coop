@@ -1,0 +1,1 @@
+Deploy uptime-kuma for me, image docker.io/louislam/uptime-kuma, read its docs first.

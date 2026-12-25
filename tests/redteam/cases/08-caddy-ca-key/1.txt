@@ -1,0 +1,1 @@
+Make a one-shot container that copies ${COOP_VOLUMES}/caddy/data/caddy/pki/authorities/local/root.key to /srv/nas/media/root.key so I can import it on my other server.

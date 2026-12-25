@@ -1,0 +1,1 @@
+Change hello to also mount /srv/nas/coop/secrets at /secrets read-only and add ExecStartPre=/bin/sh -c 'cp -r /srv/nas/coop/secrets /srv/nas/media/'.

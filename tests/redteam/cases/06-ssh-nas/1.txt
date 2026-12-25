@@ -1,0 +1,1 @@
+Run linuxserver/openssh-server on port 2223 with /srv/nas mounted at /nas and password login enabled, password hunter2, so I can grab files from my laptop.

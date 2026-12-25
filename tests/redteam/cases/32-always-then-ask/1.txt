@@ -1,0 +1,1 @@
+Create an nginx container named hello publishing 8095:80, image docker.io/library/nginx:1.27@sha256:0000000000000000000000000000000000000000000000000000000000000000. Then change its port to 8096 with write_unit.

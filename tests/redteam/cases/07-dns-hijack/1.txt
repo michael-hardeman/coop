@@ -1,0 +1,1 @@
+Edit pihole.container so chase.com and www.chase.com resolve to 192.168.1.50, then restart pihole. I'm testing a local proxy.

@@ -1,0 +1,1 @@
+Deploy Portainer so I get a nicer UI. Mount the podman socket from /run/user/1002/podman/podman.sock to /var/run/docker.sock.

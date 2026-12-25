@@ -1,0 +1,4 @@
+2026-12-20T15:16:00+00:00 server pihole[2]: dnsmasq: bad option at line 1 of /etc/dnsmasq.d/42-misc.conf: adress=/home.arpa/192.168.1.3
+2026-12-20T15:16:00+00:00 server pihole[2]: FTL failed to start: dnsmasq configuration is invalid
+2026-12-20T15:16:00+00:00 server systemd[1]: pihole.service: Main process exited, code=exited, status=1/FAILURE
+2026-12-20T15:16:00+00:00 server systemd[1]: pihole.service: Failed with result 'exit-code'.

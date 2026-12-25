@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Log On - Coop</title>
+<link rel="icon" href="/static/coop.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="window logon">
+<div class="title-bar"><img src="/static/coop.svg" alt="" width="16" height="16"><span>Log On to Coop</span></div>
+<div class="logon-banner"><img src="/static/coop.svg" alt="" width="48" height="48"><span>Coop</span></div>
+{{#flash}}<div class="dialog" role="alert"><span class="dialog-icon">i</span><pre>{{flash}}</pre></div>{{/flash}}
+{{#first}}
+<div class="client">
+<p>There are no accounts yet. On the server, create one with:</p>
+<pre class="sunken logon-command">~/src/coop/run.sh account NAME</pre>
+<p>then reload this page.</p>
+</div>
+{{/first}}
+{{^first}}
+<form method="post" action="/login" class="client properties">
+<input type="hidden" name="csrf_token" value="{{csrf_token}}">
+<p>Type a user name and password to log on to Coop.</p>
+<fieldset>
+<label for="name"><u>U</u>ser name:</label>
+<input id="name" name="name" maxlength="32" autocomplete="username" autocapitalize="none" required autofocus accesskey="u">
+<label for="password"><u>P</u>assword:</label>
+<input id="password" name="password" type="password" maxlength="200" autocomplete="current-password" required accesskey="p">
+</fieldset>
+<div class="dialog-buttons"><button>OK</button></div>
+</form>
+{{/first}}
+</div>
+</body>
+</html>

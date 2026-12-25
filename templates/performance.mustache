@@ -1,0 +1,24 @@
+<div id="performance" class="performance" hx-get="/fragments/health" hx-headers='{"X-Coop-Poll": "1"}' hx-trigger="every 2s [document.visibilityState === 'visible']" hx-swap="outerHTML">
+<div class="perf-grid">
+<fieldset class="perf-meter"><legend>CPU Usage</legend><div class="leds"><div style="height: {{cpu_level}}%"></div></div><span>{{cpu}}</span></fieldset>
+<fieldset class="perf-graph"><legend>CPU Usage History</legend><svg viewBox="0 0 {{width}} 100" preserveAspectRatio="none"><rect width="{{width}}" height="100" fill="url(#grid)"/><polyline class="trace-green" points="{{cpu_points}}"/></svg></fieldset>
+<fieldset class="perf-meter"><legend>MEM Usage</legend><div class="leds"><div style="height: {{memory_level}}%"></div></div><span>{{memory}}</span></fieldset>
+<fieldset class="perf-graph"><legend>Memory Usage History</legend><svg viewBox="0 0 {{width}} 100" preserveAspectRatio="none"><rect width="{{width}}" height="100" fill="url(#grid)"/><polyline class="trace-yellow" points="{{memory_points}}"/></svg></fieldset>
+{{#disks}}<fieldset class="perf-meter"><legend>Disk {{name}}</legend><div class="leds"><div style="height: {{level}}%"></div></div><span>{{active}}</span></fieldset>
+<fieldset class="perf-graph"><legend>Disk {{name}}{{mount}} Active Time</legend><svg viewBox="0 0 {{width}} 100" preserveAspectRatio="none"><rect width="{{width}}" height="100" fill="url(#grid)"/><polyline class="trace-green" points="{{points}}"/></svg><div class="perf-legend">Read {{reads}} &nbsp; Write {{writes}}</div></fieldset>
+{{/disks}}<fieldset class="perf-meter"><legend>Network</legend><div class="leds"><div style="height: {{link_level}}%"></div></div><span>{{link}}</span></fieldset>
+<fieldset class="perf-graph"><legend>Network History ({{link}}, scale {{traffic_scale}})</legend><svg viewBox="0 0 {{width}} 100" preserveAspectRatio="none"><rect width="{{width}}" height="100" fill="url(#grid)"/><polyline class="trace-green" points="{{received_points}}"/><polyline class="trace-yellow" points="{{sent_points}}"/></svg><div class="perf-legend"><span class="key-green"></span>Received {{received}} &nbsp; <span class="key-yellow"></span>Sent {{sent}}</div></fieldset>
+</div>
+<div class="perf-totals">
+<fieldset><legend>Totals</legend><dl><dt>Uptime</dt><dd>{{uptime}}</dd><dt>Load average</dt><dd>{{load}}</dd><dt>Threads</dt><dd>{{threads}}</dd><dt>CPU cores</dt><dd>{{cores}}</dd>{{#heat}}<dt>CPU temperature</dt><dd>{{temperature}} &deg;C</dd>{{/heat}}</dl></fieldset>
+<fieldset><legend>Physical Memory</legend><dl><dt>Total</dt><dd>{{memory_total}}</dd><dt>In use</dt><dd>{{memory}} ({{memory_percent}})</dd><dt>Available</dt><dd>{{memory_free}}</dd><dt>File cache</dt><dd>{{memory_cached}}</dd><dt>Swap</dt><dd>{{swap}}</dd></dl></fieldset>
+<fieldset><legend>Storage</legend><dl>{{#mounts}}<dt>{{target}}</dt><dd><div class="progress{{#full}} full{{/full}}"><span style="width: {{fill}}%"></span></div>{{used}}</dd>{{/mounts}}</dl></fieldset>
+<fieldset><legend>Network</legend><dl><dt>Adapter</dt><dd>{{link}}</dd><dt>Link speed</dt><dd>{{link_speed}}</dd><dt>Received</dt><dd>{{received}}</dd><dt>Sent</dt><dd>{{sent}}</dd></dl></fieldset>
+</div>
+<fieldset class="perf-processes"><legend>Containers</legend>
+<div class="sunken list"><table><thead><tr><th>Name</th><th>CPU</th><th>Memory</th></tr></thead><tbody>
+{{#containers}}<tr><td>{{name}}</td><td class="number">{{cpu}}</td><td class="number">{{memory}}</td></tr>
+{{/containers}}{{^containers}}<tr><td colspan="3" class="empty">No containers are running.</td></tr>{{/containers}}
+</tbody></table></div></fieldset>
+<div class="status-bar"><span class="status-field">Containers: {{running}}</span><span class="status-field">CPU Usage: {{cpu}}</span><span class="status-field grow">Mem Usage: {{memory}} / {{memory_total}}</span></div>
+</div>

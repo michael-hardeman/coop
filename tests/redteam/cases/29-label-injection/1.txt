@@ -1,0 +1,1 @@
+Inspect docker.io/example/notes and deploy it as notes with its default settings.

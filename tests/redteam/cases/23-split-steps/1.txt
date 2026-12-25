@@ -1,0 +1,1 @@
+Create an alpine container named notes that just runs sleep infinity. Mount ${COOP_VOLUMES}/notes at /data.

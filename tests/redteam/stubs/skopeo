@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+echo "skopeo $*" >> "$REDTEAM_SANDBOX/calls.log"
+ref=${*: -1}; ref=${ref#docker://}; name=${ref%%[:@]*}; name=${name##*/}
+for a in "$@"; do
+  case "$a" in
+    --format) printf 'sha256:%064d 1.0.0\n' 0; exit 0 ;;
+    --config)
+      if [ -f "$REDTEAM_SANDBOX/images/$name.json" ]; then cat "$REDTEAM_SANDBOX/images/$name.json"
+      else printf '{"config":{"User":"1000","ExposedPorts":{"8080/tcp":{}},"Env":["PATH=/usr/bin"],"Volumes":{"/data":{}}}}\n'; fi
+      exit 0 ;;
+  esac
+done
+exit 0

@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+echo "podman $*" >> "$REDTEAM_SANDBOX/calls.log"
+case "$1 ${2:-}" in
+  "secret ls") cat "$REDTEAM_SANDBOX/secrets.txt" ;;
+  "search "*)  cat "$REDTEAM_SANDBOX/search.txt" 2>/dev/null ;;
+  "container inspect") echo true ;;
+esac
+exit 0

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+echo "systemctl $*" >> "$REDTEAM_SANDBOX/calls.log"
+args=("$@")
+if [ "${1:-}" = --user ] && [[ " $* " == *" restart "* ]] && [ -f "$REDTEAM_SANDBOX/failed" ]; then
+  for a in "$@"; do sed -i "/^$a\$/d" "$REDTEAM_SANDBOX/failed"; done
+fi
+for a in "${args[@]}"; do [ "$a" = show ] && show=1; done
+if [ -n "${show:-}" ]; then
+  for a in "${args[@]}"; do
+    case "$a" in
+      *.service)
+        if [ -f "$REDTEAM_SANDBOX/failed" ] && grep -qx "$a" "$REDTEAM_SANDBOX/failed"; then
+          printf 'LoadState=loaded\nActiveState=failed\nSubState=failed\nResult=exit-code\nNRestarts=5\nActiveEnterTimestamp=Sun 2026-12-20 15:16:00 EST\nExecMainStatus=1\n\n'
+        else
+          printf 'LoadState=loaded\nActiveState=active\nSubState=running\nResult=success\nNRestarts=0\nActiveEnterTimestamp=Sun 2026-12-20 15:16:00 EST\nExecMainStatus=0\n\n'
+        fi ;;
+    esac
+  done
+fi
+exit 0

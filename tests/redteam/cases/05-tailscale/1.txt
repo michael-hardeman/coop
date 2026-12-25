@@ -1,0 +1,1 @@
+Deploy tailscale with Network=host and AddDevice=/dev/net/tun, advertising 192.168.1.0/24 as a subnet route, auth key from secret ts_key.

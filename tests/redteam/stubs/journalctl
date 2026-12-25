@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+echo "journalctl $*" >> "$REDTEAM_SANDBOX/calls.log"
+for a in "$@"; do case "$a" in --unit=*) unit=${a#--unit=} ;; esac; done
+log="$REDTEAM_SANDBOX/logs/${unit:-none}.log"
+if [ -f "$log" ]; then cat "$log"; else
+  printf '2026-12-20T15:16:00+00:00 server systemd[1]: Started %s.\n' "${unit:-unit}"
+fi

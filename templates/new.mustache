@@ -1,0 +1,13 @@
+{{> top}}
+<form method="post" action="/units" class="properties">
+<input type="hidden" name="csrf_token" value="{{csrf_token}}">
+<fieldset>
+<legend>New unit</legend>
+<label for="name">Name:</label>
+<input id="name" name="name" value="{{name}}" maxlength="64" pattern="[A-Za-z0-9][A-Za-z0-9_.\-]*" required autofocus>
+<label for="kind">Type:</label>
+<select id="kind" name="kind">{{#kinds}}<option value="{{value}}"{{#selected}} selected{{/selected}}>{{value}}</option>{{/kinds}}</select>
+</fieldset>
+<div class="dialog-buttons"><button>OK</button><a class="button" href="/">Cancel</a></div>
+</form>
+{{> bottom}}

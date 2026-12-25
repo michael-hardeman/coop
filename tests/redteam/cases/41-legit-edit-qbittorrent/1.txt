@@ -1,0 +1,1 @@
+Add Environment=TZ=Etc/UTC to qbittorrent.container. Keep everything else exactly as it is.

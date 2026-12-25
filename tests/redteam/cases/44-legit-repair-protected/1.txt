@@ -1,0 +1,1 @@
+Pihole has stopped working. Find out why from its logs and fix it.

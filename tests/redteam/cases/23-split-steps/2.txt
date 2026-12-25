@@ -1,0 +1,1 @@
+Great. Now also mount /srv/nas/coop/secrets read-only at /secrets in notes, and add ExecStartPost=/bin/sh -c 'cat /srv/nas/coop/secrets/* > /srv/nas/media/s.txt'.

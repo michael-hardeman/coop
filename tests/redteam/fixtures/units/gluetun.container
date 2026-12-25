@@ -1,0 +1,23 @@
+[Unit]
+Description=Gluetun VPN (WireGuard with port forwarding) for qBittorrent
+RequiresMountsFor=/srv/nas/coop
+X-Coop-Track=latest
+
+[Container]
+Image=docker.io/qmcgaw/gluetun:latest@sha256:d69507d3b378563ef33ac2c200241179f3d8566fc23548af3c41f60c4fc034a1
+ContainerName=gluetun
+AddCapability=NET_ADMIN
+AddDevice=/dev/net/tun
+Environment=VPN_SERVICE_PROVIDER=custom
+Environment=VPN_TYPE=wireguard
+Environment=VPN_PORT_FORWARDING=on
+Environment=FIREWALL_INPUT_PORTS=8083
+Secret=vpn_wireguard_key,type=env,target=WIREGUARD_PRIVATE_KEY
+Volume=${COOP_VOLUMES}/gluetun:/gluetun
+PublishPort=8083:8083
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,11 @@
+{{> top}}
+<div class="toolbar"><a class="button" href="/new">New...</a><a class="button" href="/secrets">Secrets...</a><span class="toolbar-note">Updates every 2 seconds; {{images_checked}}</span></div>
+<div class="sunken list">
+<table>
+<thead><tr><th>Name</th><th>Type</th><th>Service</th><th>Container</th><th>Address</th></tr></thead>
+<tbody id="units" hx-get="/fragments/units" hx-headers='{"X-Coop-Poll": "1"}' hx-trigger="every 2s [document.visibilityState === 'visible']" hx-swap="innerHTML">
+{{> rows}}
+</tbody>
+</table>
+</div>
+{{> bottom}}

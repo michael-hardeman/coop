@@ -1,0 +1,35 @@
+{{> top}}
+{{^running}}<div class="dialog" role="status"><span class="dialog-icon">i</span><pre>Caddy is not running, so these addresses don't answer yet. Start caddy.container.</pre></div>{{/running}}
+<div class="sunken list">
+<table>
+<thead><tr><th>Address</th><th>Forwards to</th><th></th></tr></thead>
+<tbody>
+{{#sites}}<tr><td><a href="{{address}}" target="_blank" rel="noopener">{{address}}</a></td><td>port {{port}}</td><td class="row-actions"><a class="button small" href="/sites?name={{name}}&amp;port={{port}}#port">Change...</a><form method="post" action="/sites/{{name}}/delete" hx-post="/sites/{{name}}/delete" hx-confirm="Remove {{address}}?"><input type="hidden" name="csrf_token" value="{{csrf_token}}"><button class="small">Remove</button></form></td></tr>
+{{/sites}}{{^sites}}<tr><td colspan="3" class="empty">No sites yet.</td></tr>{{/sites}}
+</tbody>
+</table>
+</div>
+<form method="post" action="/sites" class="properties">
+<input type="hidden" name="csrf_token" value="{{csrf_token}}">
+<fieldset>
+<legend>Add or change a site</legend>
+<label for="name">Name:</label>
+<span class="site-name"><input id="name" name="name" value="{{name}}" maxlength="63" pattern="[a-z0-9]([a-z0-9\-]*[a-z0-9])?" required>.{{domain}}</span>
+<label for="port">Port:</label>
+<input id="port" name="port" value="{{port}}" inputmode="numeric" pattern="[0-9]{1,5}" required>
+</fieldset>
+<div class="dialog-buttons"><button>Save</button></div>
+</form>
+<div class="note">
+<p>Each site gets <code>https://NAME.{{domain}}</code>. Caddy holds the certificate and forwards to the port the service is published on.</p>
+<p>Two one-time steps per device:</p>
+<p>1. Use the server for DNS. Set your router's DHCP DNS server to {{#has_dns}}<code>{{dns}}</code>{{/has_dns}}{{^has_dns}}the server's LAN address{{/has_dns}} (port 53), or set it on the device. Pi-hole answers every <code>*.{{domain}}</code> name with the server's address.</p>
+<p>2. Trust Coop's certificate authority. {{#trusted}}<a class="button small" href="/sites/root.crt">Download root certificate</a>{{/trusted}}{{^trusted}}It appears once Caddy has started.{{/trusted}}</p>
+<pre>macOS:    open it, add to the System keychain, set "Always Trust"
+Windows:  open it, Install Certificate, Local Machine, "Trusted Root Certification Authorities"
+Linux:    copy to /usr/local/share/ca-certificates/ and run update-ca-certificates
+Firefox:  Settings, Certificates, View Certificates, Authorities, Import
+Android:  Settings, Security, Install a certificate, CA certificate
+iPhone:   open it, install the profile, then Settings, General, About, Certificate Trust Settings</pre>
+</div>
+{{> bottom}}
