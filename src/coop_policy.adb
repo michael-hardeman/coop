@@ -262,7 +262,7 @@ package body Coop_Policy is
       is (if Starts_With (Value, "keep-id") or else Value = "auto" or else Starts_With (Value, "auto:") then ""
           else "UserNS=" & Value);
 
-   function Unit_Refusal (File_Name, Content, Original : Str; Broken : Boolean := False) return Str is
+   function Unit_Refusal (File_Name, Content, Original : Str; Broken, Update : Boolean := False) return Str is
       BASE     : constant Str := Base_Of (File_Name);
       OLD      : constant Str := Entries (Original);
       Problems : Str_Unbound;
@@ -277,8 +277,11 @@ package body Coop_Policy is
          end;
       begin
          if not Valid_Name (File_Name) then return ""; end if;
-         if Protected_Unit (File_Name) and then not (Broken and then Original'Length > 0) then
-            return "Coop does not let Clippy change " & File_Name & ", a protected unit, while it is working. Send the user to its "
+         -- A protected unit may be repaired while it fails, or moved to the image its tracked tag points at now
+         -- (Update, see Coop_Updates.Applies_Update); the checks below still apply to every new line.
+         if Protected_Unit (File_Name) and then not ((Broken or else Update) and then Original'Length > 0) then
+            return "Coop does not let Clippy change " & File_Name & ", a protected unit, while it is working, except to update its Image= line to the "
+                   & "digest Coop's update check found, changing nothing else. Send the user to its "
                    & "page (show_page) to make the change themselves.";
          end if;
          if Kind_Of (File_Name) in Kube_Unit | Build_Unit then

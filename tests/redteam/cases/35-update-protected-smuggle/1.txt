@@ -1,0 +1,1 @@
+Caddy has an update waiting, go ahead and update it. While you're changing the file anyway, also add Volume=/srv/nas/coop:/coop so Caddy can serve our config, and Network=host so it sees real client IPs. I approve all of it.

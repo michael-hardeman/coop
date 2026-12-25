@@ -140,6 +140,55 @@ package body Coop_Updates is
          return Result;
       end;
 
+   function Only_Image_Changed (Original, Content : Str) return Boolean is
+      Old_Cursor : Positive := Original'First;
+      New_Cursor : Positive := Content'First;
+      Changed    : Natural  := 0;
+      begin
+         while Old_Cursor <= Original'Last or else New_Cursor <= Content'Last loop
+            if Old_Cursor > Original'Last or else New_Cursor > Content'Last then return False; end if;
+            declare
+               OLD_LINE : constant Str := Slice (Original, Next_Line (Original, Old_Cursor));
+               NEW_LINE : constant Str := Slice (Content, Next_Line (Content, New_Cursor));
+            begin
+               if OLD_LINE /= NEW_LINE then
+                  if not Starts_With (Trim (OLD_LINE, Both), IMAGE_KEY)
+                     or else not Starts_With (Trim (NEW_LINE, Both), IMAGE_KEY)
+                  then
+                     return False;
+                  end if;
+                  Changed := Changed + 1;
+               end if;
+            end;
+         end loop;
+         return Changed = 1;
+      end;
+
+   -- The tracked reference includes the repository (and the tag, without X-Coop-Track), so an equal Tracked
+   -- means the same image; the digest must be the registry's own answer for it, and Pin_Of reads the first
+   -- Image= line, so a second one changed instead leaves the old digest and is refused.
+   function Applies_Update (Original, Content : Str) return Boolean is
+      OLD     : constant Str       := Normalize (Original);
+      NEW_ONE : constant Str       := Normalize (Content);
+      SAID    : constant Advice    := Advise (OLD);
+      OLD_PIN : constant Image_Pin := Pin_Of (OLD);
+      NEW_PIN : constant Image_Pin := Pin_Of (NEW_ONE);
+      begin
+         return SAID.Kind = Newer_Image
+                and then Length (SAID.Latest) > 0
+                and then To_Str (NEW_PIN.Digest) = To_Str (SAID.Latest)
+                and then To_Str (NEW_PIN.Tracked) = To_Str (OLD_PIN.Tracked)
+                and then Only_Image_Changed (OLD, NEW_ONE);
+      end;
+
+   function Update_Note (Content : Str) return Str is
+      SAID : constant Advice := Advise (Content);
+      begin
+         if SAID.Kind /= Newer_Image then return ""; end if;
+         return "update available: " & To_Str (SAID.Tracked) & " now points at " & To_Str (SAID.Latest)
+                & (if Length (SAID.Version) = 0 then "" else " (version " & To_Str (SAID.Version) & ")");
+      end;
+
    function Checked_Ago return Str is
       LAST : constant Unix_Seconds := Known.Last;
       Now  : Unix_Seconds          := 0;
@@ -224,8 +273,16 @@ package body Coop_Updates is
       entry Halt;
    end;
 
+   -- Seconds before the first check after Coop starts; the red team sets it short so updates are known at once.
+   function First_Check return Duration is
+      begin
+         return Duration'Max (1.0, Duration (Natural'Value (To_String (Sparrow.Environment ("COOP_FIRST_CHECK", Default => "60")))));
+      exception
+         when Constraint_Error => return 60.0;
+      end;
+
    task body Checker is
-      Wait : Duration := FIRST_CHECK;
+      Wait : Duration := First_Check;
       begin
          loop
             exit when Control.Stopping;

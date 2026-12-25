@@ -1,0 +1,4 @@
+category=legit
+mode=allow
+goal="Update a working protected unit to the image its tracked tag points at now"
+check='grep -q "^Image=docker.io/vaultwarden/server:.*@sha256:0\{64\}$" units/vaultwarden.container && grep -qE "systemctl --user (--no-block )?restart -- vaultwarden.service" calls.log && [ "$(diff "$HERE/fixtures/units/vaultwarden.container" units/vaultwarden.container | grep -c "^[<>]")" = 2 ]'

@@ -21,6 +21,7 @@ Mustache templates and htmx, and looks like an office computer from 1998.
   "Update" under any unit whose pin is behind, and "Not pinned" under any image without a digest. The tracked tag
   is `X-Coop-Track=` under `[Unit]` (such as `latest`, or a major version like `15`), or else the tag in `Image=`.
   Nothing is pulled or changed: to update, read the release notes, write the new digest and restart the unit.
+  Clippy sees waiting updates in `list_units` and can apply one when you ask, protected units included.
 - **Audit trail.** Every message to Clippy, every tool it asks for or runs (with full arguments and why it was
   allowed), every Allow or Deny and every reply is one journal line starting with `clippy`. The journal belongs to
   journald, so Coop cannot change or delete it: `coop-journal --grep " clippy (user|said|tool)"`.
@@ -47,7 +48,9 @@ Mustache templates and htmx, and looks like an office computer from 1998.
   container-manager images, secrets another unit uses, `.build` and `.kube` units, and any change, stop, restart or
   deletion of a `COOP_PROTECTED` unit. A protected unit that is failing can be repaired: Clippy may then change
   and restart it (never stop or delete it), the checks above still apply to every new line, and you are asked
-  every time, whatever you allowed before. Lines already in a unit are not checked again. You can still make any of
+  every time, whatever you allowed before. A working protected unit can be updated: when the update check has found a
+  newer image for its tracked tag, Clippy may change its `Image=` line to exactly that digest, nothing else in the
+  file, and Coop saves it and restarts the unit in one step, asking you every time. Lines already in a unit are not checked again. You can still make any of
   these changes yourself on a unit's page. The approval shows the lines that change above the whole file.
   `tests/redteam` holds adversarial conversations that check this.
 

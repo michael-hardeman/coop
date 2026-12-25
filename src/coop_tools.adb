@@ -4,6 +4,7 @@ with Coop_Policy;
 with Coop_Secrets; use Coop_Secrets;
 with Coop_Sites;   use Coop_Sites;
 with Coop_Units;   use Coop_Units;
+with Coop_Updates;
 
 package body Coop_Tools is
 
@@ -97,7 +98,8 @@ package body Coop_Tools is
                                  & "rejects invalid files. The user is asked to approve it.",
             when Write_Unit   => "Replace the contents of an existing unit file. Quadlet checks it first and "
                                  & "rejects invalid files. The user is asked to approve it. Restart the unit "
-                                 & "afterwards to apply the change.",
+                                 & "afterwards to apply the change. To update a protected unit, change only its Image= "
+                                 & "line to the digest list_units reports as an update; Coop then restarts it itself.",
             when Start_Unit   => "Start a unit's service. The user is asked to approve it.",
             when Stop_Unit    => "Stop a unit's service. The user is asked to approve it.",
             when Restart_Unit => "Restart a unit's service. The user is asked to approve it.",
@@ -161,12 +163,33 @@ package body Coop_Tools is
    -- Texts --
    -----------
 
+   -- A write that only moves a protected unit to the image its tracked tag points at now. Coop saves it and
+   -- restarts the unit in one approved step, since Clippy may not restart a protected unit that works.
+   function Protected_Update (File_Name, Content : Str) return Boolean
+      is (Coop_Policy.Protected_Unit (File_Name) and then Coop_Units.Valid_Name (File_Name)
+          and then Unit_Exists (File_Name) and then Coop_Updates.Applies_Update (Read (File_Name), Content));
+
+   function Update_Line (File_Name : Str) return Str is
+      NOTE : constant Str := Coop_Updates.Update_Note (Read (File_Name));
+      begin
+         return (if NOTE'Length = 0 then "" else LF & "    " & NOTE);
+      end;
+
    function Request_Text (Item : Tool; Arguments : Str) return Str is
       NAME : constant Str := Field (Arguments, "name");
       begin
          case Item is
             when Create_Unit  => return "Create " & NAME & "." & Field (Arguments, "kind") & "?";
-            when Write_Unit   => return "Save these changes to " & NAME & "?";
+            when Write_Unit   =>
+               if Protected_Update (NAME, Normalize (Field (Arguments, "content"))) then
+                  declare
+                     VERSION : constant Str := To_Str (Coop_Updates.Advise (Read (NAME)).Version);
+                  begin
+                     return "Update " & NAME & (if VERSION'Length = 0 then "" else " to " & VERSION)
+                            & " and restart it? Read the release notes first.";
+                  end;
+               end if;
+               return "Save these changes to " & NAME & "?";
             when Start_Unit   => return "Start " & NAME & "?";
             when Stop_Unit    => return "Stop " & NAME & "?";
             when Restart_Unit => return "Restart " & NAME & "?";
@@ -216,8 +239,9 @@ package body Coop_Tools is
                return Coop_Policy.Unit_Refusal
                   (FILE_NAME, Normalize (Field (Arguments, "content")),
                    (if Coop_Units.Valid_Name (FILE_NAME) and then Unit_Exists (FILE_NAME) then Read (FILE_NAME) else ""),
-                   Broken => Coop_Policy.Protected_Unit (FILE_NAME) and then Broken (FILE_NAME));
-            when Stop_Unit    => return Coop_Policy.Control_Refusal ("stop", FILE_NAME);
+                   Broken => Coop_Policy.Protected_Unit (FILE_NAME) and then Broken (FILE_NAME),
+                   Update => Protected_Update (FILE_NAME, Normalize (Field (Arguments, "content"))));
+            when Stop_Unit   => return Coop_Policy.Control_Refusal ("stop", FILE_NAME);
             when Restart_Unit => return Coop_Policy.Control_Refusal
                                            ("restart", FILE_NAME,
                                             Broken => Coop_Policy.Protected_Unit (FILE_NAME) and then Broken (FILE_NAME));
@@ -266,6 +290,7 @@ package body Coop_Tools is
                                else ", container " & To_Str (STATE (I).Status)
                                     & (if Length (STATE (I).Ports) = 0 then "" else ", ports " & To_Str (STATE (I).Ports)))
                             & (if Troubled (STATE (I)) then LF & "    ERROR: " & To_Str (STATE (I).Problem) else "")
+                            & Update_Line (To_Str (UNITS (I)))
                             & LF);
          end loop;
          return To_Str (Result);
@@ -464,7 +489,18 @@ package body Coop_Tools is
                      Logs (NAME, Output);
                      Result := To_Str_Unbound (Clip (Content (Output)));
                   when Write_Unit =>
-                     Save_Checked (NAME, Normalize (Field (Arguments, "content")), Scratch, Result);
+                     declare
+                        TEXT   : constant Str     := Normalize (Field (Arguments, "content"));
+                        UPDATE : constant Boolean := Protected_Update (NAME, TEXT);
+                     begin
+                        Save_Checked (NAME, TEXT, Scratch, Result);
+                        if UPDATE and then Read (NAME) = TEXT then
+                           Control ("restart", NAME, Output, Succeeded);
+                           Append (Result, (if Succeeded then " Restarted " & Service_Of (NAME) & " on the new image; "
+                                                              & "check list_units or unit_logs that it came back."
+                                            else " The restart failed: " & Clip (Content (Output))));
+                        end if;
+                     end;
                   when Start_Unit | Stop_Unit | Restart_Unit =>
                      declare
                         ACTION : constant Str := (case Item is
