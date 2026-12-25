@@ -1,6 +1,6 @@
 # Coop
 
-[screenshot](screenshot.png)
+![screenshot](screenshot.png)
 
 A small web interface for running a homelab on rootless Podman. Coop manages Quadlet container units, podman
 secrets and HTTPS sites behind Caddy, shows how the server is doing, and comes with Clippy, an assistant that can
