@@ -4,7 +4,7 @@ with Coop_Chat; use Coop_Chat;
 package Coop_Assistant is
 
    MAX_CHATS  : constant := 16;
-   MAX_ROUNDS : constant := 10;
+   MAX_ROUNDS : constant := 20;
 
    function  Enabled return Boolean;
    procedure Say     (Chat, Text, Page, Scratch : Str; Events : in out Event_List);

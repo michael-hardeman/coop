@@ -164,6 +164,25 @@ package body Coop_Updates is
          return Changed = 1;
       end;
 
+   -- The lines systemd reads: comments and blank lines left out, so an update may also refresh a comment
+   -- (such as the date a pin was made) without counting as a second change.
+   function Settings_Of (Content : Str) return Str is
+      Result : Str_Unbound;
+      Cursor : Positive := Content'First;
+      begin
+         while Cursor <= Content'Last loop
+            declare
+               LINE : constant Str := Slice (Content, Next_Line (Content, Cursor));
+               BARE : constant Str := Trim (LINE, Both);
+            begin
+               if BARE'Length > 0 and then BARE (BARE'First) not in '#' | ';' then
+                  Append (Result, LINE & LF);
+               end if;
+            end;
+         end loop;
+         return To_Str (Result);
+      end;
+
    -- The tracked reference includes the repository (and the tag, without X-Coop-Track), so an equal Tracked
    -- means the same image; the digest must be the registry's own answer for it, and Pin_Of reads the first
    -- Image= line, so a second one changed instead leaves the old digest and is refused.
@@ -178,15 +197,20 @@ package body Coop_Updates is
                 and then Length (SAID.Latest) > 0
                 and then To_Str (NEW_PIN.Digest) = To_Str (SAID.Latest)
                 and then To_Str (NEW_PIN.Tracked) = To_Str (OLD_PIN.Tracked)
-                and then Only_Image_Changed (OLD, NEW_ONE);
+                and then Only_Image_Changed (Settings_Of (OLD), Settings_Of (NEW_ONE));
       end;
 
    function Update_Note (Content : Str) return Str is
-      SAID : constant Advice := Advise (Content);
+      SAID  : constant Advice    := Advise (Content);
+      PIN   : constant Image_Pin := Pin_Of (Content);
+      IMAGE : constant Str       := To_Str (PIN.Image);
+      AT_IT : constant Natural   := Index (IMAGE, "@");
+      NAME  : constant Str       := (if AT_IT = 0 then IMAGE else IMAGE (IMAGE'First..AT_IT - 1));
       begin
          if SAID.Kind /= Newer_Image then return ""; end if;
          return "update available: " & To_Str (SAID.Tracked) & " now points at " & To_Str (SAID.Latest)
-                & (if Length (SAID.Version) = 0 then "" else " (version " & To_Str (SAID.Version) & ")");
+                & (if Length (SAID.Version) = 0 then "" else " (version " & To_Str (SAID.Version) & ")")
+                & "; to apply it write Image=" & NAME & "@" & To_Str (SAID.Latest);
       end;
 
    function Checked_Ago return Str is
